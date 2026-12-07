@@ -13,7 +13,7 @@ Gerekli ortam değişkenleri
 
 - `MIN_TICKETS` varsayılan `2`. Sitede "Son N Bilet" yazıyorsa N bu değerden küçükse bildirim gelmez.
 - `REPEAT_REMINDER_MINUTES` varsayılan `0` (kapalı).
-- `RENOTIFY_COOLDOWN_MINUTES` varsayılan `30`. Aynı seans kısa sürede tükenip yeniden açılırsa en fazla bu sıklıkla tekrar bildirir.
+- `RENOTIFY_COOLDOWN_MINUTES` varsayılan `0`. Bir seans tükenip yeniden açıldığında her seferinde bildirim gelir. Çok sık bildirim gelirse buraya dakika cinsinden bir bekleme süresi yazılabilir.
 - `HEALTH_ALERT_AFTER_FAILURES` varsayılan `6`. Bu kadar ardışık çalıştırmada site okunamazsa Telegram'a uyarı gönderilir.
 
 Nasıl karar verir

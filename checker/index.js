@@ -9,8 +9,9 @@ const BOT_TOKEN = String(process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const CHAT_ID = String(process.env.TELEGRAM_CHAT_ID || '').trim();
 const MIN_TICKETS = Math.max(1, Number(process.env.MIN_TICKETS || 2) || 2);
 const REPEAT_REMINDER_MINUTES = Math.max(0, Number(process.env.REPEAT_REMINDER_MINUTES || 0) || 0);
-// Aynı seans kısa sürede tükenip yeniden açılırsa (sepetten düşen bilet vb.) en fazla bu aralıkla tekrar bildir.
-const RENOTIFY_COOLDOWN_MINUTES = Math.max(0, Number(process.env.RENOTIFY_COOLDOWN_MINUTES ?? 30) || 0);
+// İsteğe bağlı: aynı seans tükenip yeniden açıldığında tekrar bildirmeden önce beklenecek süre (dk).
+// Varsayılan 0: her yeniden açılışta bildirim gider.
+const RENOTIFY_COOLDOWN_MINUTES = Math.max(0, Number(process.env.RENOTIFY_COOLDOWN_MINUTES ?? 0) || 0);
 // Bu kadar ardışık çalıştırma boyunca hiç seans okunamazsa Telegram'a uyarı gönder (10 dk aralıkla ~1 saat).
 const HEALTH_ALERT_AFTER_FAILURES = Math.max(1, Number(process.env.HEALTH_ALERT_AFTER_FAILURES || 6) || 6);
 const TEST_NOTIFICATION = /^(1|true|yes)$/i.test(String(process.env.TEST_NOTIFICATION || 'false').trim());

@@ -226,7 +226,6 @@ async function checkAvailability(trigger = 'manual') {
     const firstRun = stored.__version !== 2;
     const nextState = { __version: 2 };
     const notifications = [];
-    const cooldownMs = 30 * 60_000;
 
     for (const item of results) {
       const prior = previous[item.key] || null;
@@ -236,8 +235,8 @@ async function checkAvailability(trigger = 'manual') {
       let repeat = false;
 
       if (isAvailable && !wasAvailable) {
-        const since = prior?.notifiedAt ? now - new Date(prior.notifiedAt) : Infinity;
-        shouldNotify = since >= cooldownMs;
+        // Tükenip yeniden açılan seans dahil, her açılışta bildir.
+        shouldNotify = true;
       } else if (isAvailable && wasAvailable && settings.repeatReminderMinutes > 0 && prior?.notifiedAt) {
         if (now - new Date(prior.notifiedAt) >= settings.repeatReminderMinutes * 60_000) {
           shouldNotify = true;
