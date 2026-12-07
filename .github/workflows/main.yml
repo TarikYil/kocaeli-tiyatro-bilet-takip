@@ -2,7 +2,9 @@ name: Kocaeli Tiyatro Bilet Takip
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # GitHub'ın izin verdiği en kısa aralık 5 dk. Saat başı yoğunluğuna denk gelmesin diye 2. dakikadan başlıyor.
+    # Not: GitHub zamanlanmış işleri yoğunlukta birkaç dakika geciktirebilir.
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
     inputs:
       test_notification:
@@ -27,23 +29,23 @@ concurrency:
 jobs:
   check-tickets:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 9
 
     steps:
       - name: Repo'yu al
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Node.js 20
-        uses: actions/setup-node@v4
+      - name: Node.js 22
+        uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: node_modules önbelleği
         id: node-cache
         uses: actions/cache@v4
         with:
           path: checker/node_modules
-          key: ${{ runner.os }}-checker-node-${{ hashFiles('checker/package.json') }}
+          key: ${{ runner.os }}-node22-checker-${{ hashFiles('checker/package.json') }}
 
       - name: Bağımlılıkları kur
         if: steps.node-cache.outputs.cache-hit != 'true'
@@ -55,10 +57,14 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MIN_TICKETS: ${{ vars.MIN_TICKETS || '2' }}
           REPEAT_REMINDER_MINUTES: ${{ vars.REPEAT_REMINDER_MINUTES || '0' }}
+          RENOTIFY_COOLDOWN_MINUTES: ${{ vars.RENOTIFY_COOLDOWN_MINUTES || '30' }}
           TEST_NOTIFICATION: ${{ inputs.test_notification || 'false' }}
         run: node checker/index.js
 
+      # Kontrol adımı hata verse bile (ör. Telegram geçici hatası) state mutlaka kaydedilmeli;
+      # yoksa bir sonraki çalıştırma aynı bildirimi tekrar gönderir.
       - name: Bildirim durumunu kaydet
+        if: always() && inputs.test_notification != true
         shell: bash
         run: |
           if git diff --quiet -- checker/state.json; then
@@ -69,4 +75,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add checker/state.json
           git commit -m "chore: update ticket notification state [skip ci]"
-          git push
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "Push reddedildi, uzak dal ile birleştirilip tekrar deneniyor ($i/3)..."
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || { git rebase --abort; git pull --no-rebase -X ours origin "${GITHUB_REF_NAME}"; }
+            sleep $((i * 3))
+          done
+          echo "::error::State push edilemedi."
+          exit 1

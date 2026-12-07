@@ -171,148 +171,132 @@ async function checkAvailability(trigger = 'manual') {
   try {
     const settings = await getSettings();
     if (!settings.enabled && trigger !== 'manual') return { ok: true, disabled: true };
+    const minTickets = Math.max(1, Number(settings.minTickets) || 2);
 
     const venueHtml = await fetchPage(VENUE_URL);
     const venueParsed = await parseHtml('venue', venueHtml, { baseUrl: VENUE_URL });
     if (!venueParsed?.ok) throw new Error(venueParsed?.error || 'Mekân sayfası ayrıştırılamadı.');
+    const eventCandidates = (venueParsed.events || []).slice(0, 30);
+    if (!eventCandidates.length) throw new Error('Mekân sayfasında hiç oyun bulunamadı (sayfa yapısı değişmiş olabilir).');
 
-    const eventCandidates = (venueParsed.events || []).slice(0, 25);
     const results = [];
+    const failedEventUrls = new Set();
 
     for (const event of eventCandidates) {
-      const base = {
-        title: event.title || 'Kocaeli Şehir Tiyatroları Oyunu',
-        url: event.url || VENUE_URL,
-        purchaseUrl: event.url || VENUE_URL,
-        venueStatus: event.status || 'unknown',
-        venueText: event.text || '',
-        hall: VENUE_NAME,
-        adjacencyStatus: 'unknown'
-      };
-
-      if (event.status === 'sold_out' || event.status === 'upcoming') {
-        results.push({ ...base, availableForTwo: false, reason: event.status });
-        continue;
-      }
-
-      if (!event.url || event.url === VENUE_URL) {
-        results.push({
-          ...base,
-          availableForTwo: event.status === 'on_sale',
-          seatsLeft: null,
-          exactCountKnown: false,
-          reason: event.status === 'on_sale' ? 'sale_open_no_detail_url' : 'unknown'
-        });
-        continue;
-      }
-
       try {
         const eventHtml = await fetchPage(event.url);
-        const detail = await parseHtml('event', eventHtml, {
-          baseUrl: event.url,
-          venueName: VENUE_NAME
-        });
+        const detail = await parseHtml('event', eventHtml, { baseUrl: event.url, venueName: VENUE_NAME, minTickets });
         if (!detail?.ok) throw new Error(detail?.error || 'Oyun sayfası ayrıştırılamadı.');
 
-        const sessions = detail.sessions || [];
-        if (sessions.length === 0) {
+        for (const session of detail.sessions || []) {
           results.push({
-            ...base,
-            availableForTwo: event.status === 'on_sale' || detail.pageStatus === 'on_sale',
-            seatsLeft: null,
-            exactCountKnown: false,
-            reason: 'event_page_fallback'
-          });
-          continue;
-        }
-
-        for (const session of sessions) {
-          const seatsKnown = typeof session.seatsLeft === 'number';
-          const availableForTwo = session.status === 'on_sale' && (!seatsKnown || session.seatsLeft >= settings.minTickets);
-          results.push({
-            ...base,
-            availableForTwo,
-            seatsLeft: seatsKnown ? session.seatsLeft : null,
-            exactCountKnown: seatsKnown,
-            sessionText: session.text || '',
-            sessionDate: session.dateText || '',
-            sessionTime: session.timeText || '',
-            hall: session.hall || VENUE_NAME,
-            adjacencyStatus: session.adjacencyStatus || 'unknown',
+            key: `seance:${session.seanceId}`,
+            title: event.title,
+            url: event.url,
+            eventUrl: event.url,
             purchaseUrl: session.purchaseUrl || event.url,
-            reason: availableForTwo
-              ? (seatsKnown ? 'two_or_more_confirmed' : 'sale_open')
-              : (session.status === 'sold_out' ? 'sold_out' : 'not_available')
+            start: session.start,
+            sessionDate: session.dateText,
+            sessionTime: session.timeText,
+            hall: session.hall || VENUE_NAME,
+            status: session.status,
+            venueStatus: session.status,
+            seatsLeft: session.seatsLeft,
+            exactCountKnown: typeof session.seatsLeft === 'number',
+            availableForTwo: Boolean(session.available),
+            adjacencyStatus: 'unknown',
+            reason: session.status
           });
         }
       } catch (eventError) {
-        results.push({
-          ...base,
-          availableForTwo: event.status === 'on_sale',
-          seatsLeft: null,
-          exactCountKnown: false,
-          reason: event.status === 'on_sale' ? 'detail_check_failed_but_sale_open' : 'detail_check_failed',
-          detailError: String(eventError?.message || eventError)
-        });
+        // Geçici hata: bu oyunu "satışta" saymıyoruz, önceki durumunu aynen koruyoruz.
+        failedEventUrls.add(event.url);
+        console.warn(`[Kocaeli Tiyatro] ${event.title} okunamadı:`, eventError);
       }
     }
 
-    if (results.length === 0 && venueParsed.pageStatus) {
-      results.push({
-        title: 'Kocaeli Şehir Tiyatroları',
-        url: VENUE_URL,
-        purchaseUrl: VENUE_URL,
-        venueStatus: venueParsed.pageStatus,
-        hall: VENUE_NAME,
-        adjacencyStatus: 'unknown',
-        availableForTwo: venueParsed.pageStatus === 'on_sale',
-        seatsLeft: null,
-        exactCountKnown: false,
-        reason: 'page_level_fallback'
-      });
+    if (failedEventUrls.size === eventCandidates.length) {
+      throw new Error('Hiçbir oyun sayfası okunamadı. Biletinial sitesini Chrome’da bir kez açıp tekrar deneyin.');
     }
 
     const now = new Date();
     const nowIso = now.toISOString();
-    const previous = (await chrome.storage.local.get('availabilityState')).availabilityState || {};
-    const nextState = {};
+    const stored = (await chrome.storage.local.get('availabilityState')).availabilityState || {};
+    const previous = stored.__version === 2 ? stored : { __version: 2 };
+    const firstRun = stored.__version !== 2;
+    const nextState = { __version: 2 };
     const notifications = [];
+    const cooldownMs = 30 * 60_000;
 
     for (const item of results) {
-      const key = trackingKey(item);
-      const prior = previous[key] || {};
-      const isAvailable = Boolean(item.availableForTwo);
-      const wasAvailable = Boolean(prior.available);
+      const prior = previous[item.key] || null;
+      const isAvailable = item.availableForTwo;
+      const wasAvailable = Boolean(prior?.available);
       let shouldNotify = false;
       let repeat = false;
 
       if (isAvailable && !wasAvailable) {
-        shouldNotify = true;
-      } else if (isAvailable && wasAvailable && settings.repeatReminderMinutes > 0 && prior.notifiedAt) {
-        const elapsedMs = now.getTime() - new Date(prior.notifiedAt).getTime();
-        if (elapsedMs >= settings.repeatReminderMinutes * 60_000) {
+        const since = prior?.notifiedAt ? now - new Date(prior.notifiedAt) : Infinity;
+        shouldNotify = since >= cooldownMs;
+      } else if (isAvailable && wasAvailable && settings.repeatReminderMinutes > 0 && prior?.notifiedAt) {
+        if (now - new Date(prior.notifiedAt) >= settings.repeatReminderMinutes * 60_000) {
           shouldNotify = true;
           repeat = true;
         }
       }
 
-      nextState[key] = {
+      nextState[item.key] = {
         available: isAvailable,
+        status: item.status,
         title: item.title,
-        sessionDate: item.sessionDate || '',
-        sessionTime: item.sessionTime || '',
-        hall: item.hall || '',
-        notifiedAt: shouldNotify ? nowIso : (isAvailable ? prior.notifiedAt || null : null),
-        updatedAt: nowIso
+        start: item.start,
+        eventUrl: item.eventUrl,
+        notifiedAt: prior?.notifiedAt || null,
+        telegramPending: Boolean(prior?.telegramPending && isAvailable)
       };
 
       if (shouldNotify) notifications.push({ item, repeat });
+      else if (nextState[item.key].telegramPending) notifications.push({ item, repeat: false, telegramOnly: true });
+    }
+
+    // Okunamayan oyunların gelecekteki seanslarını koru (açık→kapalı→açık sanılıp tekrar bildirim gitmesin).
+    for (const [key, prior] of Object.entries(previous)) {
+      if (key === '__version' || nextState[key]) continue;
+      const startMs = new Date(prior.start).getTime();
+      if (Number.isFinite(startMs) && startMs < now.getTime()) continue;
+      if (failedEventUrls.has(prior.eventUrl)) nextState[key] = prior;
+    }
+
+    // Yeni biçime ilk geçişte, zaten açık olan her seans için ayrı ayrı bildirim yağdırma.
+    if (firstRun && notifications.length > 1) {
+      for (const n of notifications) nextState[n.item.key].notifiedAt = nowIso;
+      notifications.length = 0;
+    }
+
+    for (const entry of notifications) {
+      const stateEntry = nextState[entry.item.key];
+      if (!entry.telegramOnly) {
+        await notifyAvailability(entry.item, entry.repeat);
+        stateEntry.notifiedAt = nowIso;
+      }
+      if (settings.telegramEnabled) {
+        try {
+          validateTelegramSettings(settings);
+          await sendTelegramAvailability(entry.item, settings, entry.repeat);
+          stateEntry.telegramPending = false;
+          await chrome.storage.local.set({ lastTelegramError: null, lastTelegramSuccess: new Date().toISOString() });
+        } catch (telegramError) {
+          stateEntry.telegramPending = true; // bir sonraki kontrolde yeniden denenir
+          await chrome.storage.local.set({ lastTelegramError: String(telegramError?.message || telegramError) });
+        }
+      }
     }
 
     const lastResult = {
       trigger,
       eventCount: results.length,
       availableCount: results.filter(r => r.availableForTwo).length,
+      failedEvents: failedEventUrls.size,
       events: results
     };
 
@@ -320,21 +304,8 @@ async function checkAvailability(trigger = 'manual') {
       availabilityState: nextState,
       lastCheck: nowIso,
       lastResult,
-      lastError: null
+      lastError: failedEventUrls.size ? `${failedEventUrls.size} oyun sayfası bu turda okunamadı (önceki durum korundu).` : null
     });
-
-    for (const entry of notifications) {
-      await notifyAvailability(entry.item, entry.repeat);
-      if (settings.telegramEnabled) {
-        try {
-          validateTelegramSettings(settings);
-          await sendTelegramAvailability(entry.item, settings, entry.repeat);
-          await chrome.storage.local.set({ lastTelegramError: null, lastTelegramSuccess: new Date().toISOString() });
-        } catch (telegramError) {
-          await chrome.storage.local.set({ lastTelegramError: String(telegramError?.message || telegramError) });
-        }
-      }
-    }
 
     return { ok: true, ...lastResult };
   } catch (error) {
@@ -347,15 +318,6 @@ async function checkAvailability(trigger = 'manual') {
   }
 }
 
-function trackingKey(item) {
-  return [
-    item.url || item.title || 'event',
-    item.sessionDate || '',
-    item.sessionTime || '',
-    item.hall || ''
-  ].join('|').toLocaleLowerCase('tr-TR');
-}
-
 function adjacencyLabel(status) {
   if (status === 'confirmed') return 'Yan yana uygun görünüyor';
   if (status === 'unavailable') return 'Yan yana uygun görünmüyor';
@@ -363,15 +325,15 @@ function adjacencyLabel(status) {
 }
 
 function seatLabel(item) {
-  if (item.exactCountKnown && typeof item.seatsLeft === 'number') return `${item.seatsLeft} boş bilet`;
-  return 'Boş bilet sayısı net değil';
+  if (item.exactCountKnown && typeof item.seatsLeft === 'number') return `Satışta · son ${item.seatsLeft} bilet`;
+  return 'Satışta (kalan bilet sayısı sitede yazmıyor)';
 }
 
 async function notifyAvailability(item, repeat = false) {
   const notificationId = `ticket-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   const dateTime = [item.sessionDate, item.sessionTime].filter(Boolean).join(' · ') || 'Tarih/saat bilgisi alınamadı';
   const hall = item.hall || VENUE_NAME;
-  const message = `${dateTime}\n${hall}\n${seatLabel(item)} · ${adjacencyLabel(item.adjacencyStatus)}`;
+  const message = `${dateTime}\n${hall}\n${seatLabel(item)}`;
   const targetUrl = item.purchaseUrl || item.url || VENUE_URL;
 
   const { notificationLinks = {} } = await chrome.storage.local.get('notificationLinks');
@@ -409,8 +371,7 @@ async function sendTelegramAvailability(item, settings, repeat = false) {
     `Oyun: ${item.title}`,
     `Tarih/Saat: ${dateTime}`,
     `Salon: ${item.hall || VENUE_NAME}`,
-    `Boşluk: ${seatLabel(item)}`,
-    `Yan yana: ${adjacencyLabel(item.adjacencyStatus)}`
+    `Durum: ${seatLabel(item)}`
   ].join('\n');
 
   await sendTelegramText(settings, {
@@ -419,24 +380,45 @@ async function sendTelegramAvailability(item, settings, repeat = false) {
   });
 }
 
+// Zaman aşımı + 429 (retry_after) ve 5xx/ağ hatalarında yeniden deneme.
 async function sendTelegramText(settings, { text, url }) {
   const endpoint = `https://api.telegram.org/bot${settings.telegramBotToken}/sendMessage`;
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: settings.telegramChatId,
-      text,
-      disable_web_page_preview: true,
-      reply_markup: {
-        inline_keyboard: [[{ text: '🎟 Bilet / Koltuk Seç', url: url || VENUE_URL }]]
-      }
-    })
+  const body = JSON.stringify({
+    chat_id: settings.telegramChatId,
+    text,
+    disable_web_page_preview: true,
+    reply_markup: {
+      inline_keyboard: [[{ text: '🎟 Bilet / Koltuk Seç', url: url || VENUE_URL }]]
+    }
   });
 
-  const data = await response.json().catch(() => null);
-  if (!response.ok || !data?.ok) {
-    throw new Error(data?.description || `Telegram HTTP ${response.status}`);
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15_000);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        signal: controller.signal
+      });
+      const data = await response.json().catch(() => null);
+      if (response.ok && data?.ok) return data;
+      lastError = new Error(data?.description || `Telegram HTTP ${response.status}`);
+      if (response.status === 429) {
+        const wait = Math.min(30, Number(data?.parameters?.retry_after) || 5);
+        await new Promise(r => setTimeout(r, wait * 1000));
+        continue;
+      }
+      if (response.status < 500) throw lastError; // kalıcı hata (token/chat id yanlış vb.)
+    } catch (error) {
+      if (error === lastError) throw error;
+      lastError = error?.name === 'AbortError' ? new Error('Telegram zaman aşımı') : error;
+    } finally {
+      clearTimeout(timer);
+    }
+    await new Promise(r => setTimeout(r, 1000 * attempt));
   }
-  return data;
+  throw lastError || new Error('Telegram isteği başarısız.');
 }

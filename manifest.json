@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Kocaeli Şehir Tiyatroları Bilet Takipçisi",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Kocaeli Şehir Tiyatroları biletlerini seans bazında takip eder, ayrıntılı masaüstü ve Telegram bildirimi gönderir.",
   "minimum_chrome_version": "109",
   "permissions": [
