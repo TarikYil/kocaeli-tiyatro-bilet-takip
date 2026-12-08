@@ -2,32 +2,6 @@
   "heartbeatAt": "2026-12-04T17:06:27.567Z",
   "version": 2,
   "sessions": {
-    "seance:18935237": {
-      "title": "Hiç Kimsenin Öyküsü",
-      "start": "2026-12-08T20:00:00+03:00",
-      "hall": "Gebze Osman Hamdi Bey Sahnesi",
-      "status": "on_sale",
-      "seatsLeft": null,
-      "available": true,
-      "url": "https://biletinial.com/tr-tr/tiyatro/hic-kimsenin-oykusu-kocaeli-buyuksehir-sehir-tiyatrolari/18935237",
-      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/hic-kimsenin-oykusu-kocaeli-buyuksehir-sehir-tiyatrolari?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-07T05:54:02.212Z",
-      "messageId": null,
-      "changedAt": "2026-12-07T05:54:02.212Z"
-    },
-    "seance:18934999": {
-      "title": "Hiç Kimsenin Öyküsü",
-      "start": "2026-12-16T20:00:00+03:00",
-      "hall": "SDKM - Oda Tiyatrosu",
-      "status": "sold_out",
-      "seatsLeft": null,
-      "available": false,
-      "url": "https://biletinial.com/tr-tr/tiyatro/hic-kimsenin-oykusu-kocaeli-buyuksehir-sehir-tiyatrolari/18934999",
-      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/hic-kimsenin-oykusu-kocaeli-buyuksehir-sehir-tiyatrolari?cinemaBranchId=24629",
-      "notifiedAt": null,
-      "messageId": null,
-      "changedAt": "2026-12-07T05:54:02.212Z"
-    },
     "seance:18934970": {
       "title": "Çöp Atlas",
       "start": "2026-12-09T11:00:00+03:00",
@@ -84,21 +58,21 @@
       "title": "Çöp Atlas",
       "start": "2026-12-30T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 1,
+      "status": "sold_out",
+      "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari/18946181",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
       "notifiedAt": null,
       "messageId": null,
-      "changedAt": "2026-12-07T05:54:02.212Z"
+      "changedAt": "2026-12-08T18:51:24.037Z"
     },
     "seance:18946182": {
       "title": "Çöp Atlas",
       "start": "2026-12-30T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": null,
+      "seatsLeft": 3,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari/18946182",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
@@ -236,18 +210,31 @@
       "messageId": null,
       "changedAt": "2026-12-07T18:45:21.462Z"
     },
+    "seance:18934999": {
+      "title": "Hiç Kimsenin Öyküsü",
+      "start": "2026-12-16T20:00:00+03:00",
+      "hall": "SDKM - Oda Tiyatrosu",
+      "status": "sold_out",
+      "seatsLeft": null,
+      "available": false,
+      "url": "https://biletinial.com/tr-tr/tiyatro/hic-kimsenin-oykusu-kocaeli-buyuksehir-sehir-tiyatrolari/18934999",
+      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/hic-kimsenin-oykusu-kocaeli-buyuksehir-sehir-tiyatrolari?cinemaBranchId=24629",
+      "notifiedAt": null,
+      "messageId": null,
+      "changedAt": "2026-12-07T05:54:02.212Z"
+    },
     "seance:18934985": {
       "title": "On İkinci Gece",
       "start": "2026-12-17T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 1,
+      "status": "sold_out",
+      "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb/18934985",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": null,
       "messageId": null,
-      "changedAt": "2026-12-08T06:17:40.696Z"
+      "changedAt": "2026-12-08T18:51:24.037Z"
     },
     "seance:18934986": {
       "title": "On İkinci Gece",
@@ -293,7 +280,7 @@
       "start": "2026-12-23T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 9,
+      "seatsLeft": 7,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/18946171",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
@@ -305,14 +292,14 @@
       "title": "Kusursuz Dünyaya Yolculuk",
       "start": "2026-12-27T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
+      "status": "on_sale",
       "seatsLeft": null,
-      "available": false,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/18946179",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": null,
-      "messageId": null,
-      "changedAt": "2026-12-07T05:54:02.212Z"
+      "notifiedAt": "2026-12-08T18:51:24.037Z",
+      "messageId": 84,
+      "changedAt": "2026-12-08T18:51:24.037Z"
     },
     "seance:18946175": {
       "title": "Karar",
