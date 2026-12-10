@@ -136,14 +136,14 @@
       "title": "Şebo Müzikali",
       "start": "2026-12-20T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 4,
-      "available": true,
+      "status": "sold_out",
+      "seatsLeft": null,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/sebo-muzikali-kocaeli-sehir-tiyatrolari/18934988",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/sebo-muzikali-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
       "notifiedAt": "2026-12-09T17:49:34.559Z",
-      "messageId": 85,
-      "changedAt": "2026-12-09T17:49:34.559Z"
+      "messageId": null,
+      "changedAt": "2026-12-10T07:14:05.526Z"
     },
     "seance:18934999": {
       "title": "Hiç Kimsenin Öyküsü",
@@ -188,14 +188,14 @@
       "title": "On İkinci Gece",
       "start": "2026-12-19T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 1,
+      "status": "sold_out",
+      "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb/18934987",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": null,
       "messageId": null,
-      "changedAt": "2026-12-09T17:49:34.559Z"
+      "changedAt": "2026-12-10T07:14:05.526Z"
     },
     "seance:18946170": {
       "title": "Kusursuz Dünyaya Yolculuk",
