@@ -2,19 +2,6 @@
   "heartbeatAt": "2026-12-04T17:06:27.567Z",
   "version": 2,
   "sessions": {
-    "seance:18934977": {
-      "title": "Ve Ateş Bizi Tüketiyor",
-      "start": "2026-12-10T20:00:00+03:00",
-      "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
-      "available": false,
-      "url": "https://biletinial.com/tr-tr/tiyatro/ve-ates-bizi-tuketiyor-kocaeli-bb/18934977",
-      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/ve-ates-bizi-tuketiyor-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": null,
-      "messageId": null,
-      "changedAt": "2026-12-07T05:54:02.212Z"
-    },
     "seance:18934978": {
       "title": "Ve Ateş Bizi Tüketiyor",
       "start": "2026-12-11T20:00:00+03:00",
