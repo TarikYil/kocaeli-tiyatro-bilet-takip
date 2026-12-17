@@ -98,7 +98,7 @@
       "start": "2026-12-30T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 8,
+      "seatsLeft": 2,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari/18946181",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
@@ -111,20 +111,20 @@
       "start": "2026-12-30T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 3,
-      "available": true,
+      "seatsLeft": 1,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari/18946182",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
       "notifiedAt": "2026-12-15T13:21:42.979Z",
-      "messageId": 89,
-      "changedAt": "2026-12-15T13:21:42.979Z"
+      "messageId": null,
+      "changedAt": "2026-12-17T03:33:00.446Z"
     },
     "seance:18946170": {
       "title": "Kusursuz Dünyaya Yolculuk",
       "start": "2026-12-23T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 6,
+      "seatsLeft": 3,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/18946170",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
@@ -251,7 +251,7 @@
     }
   },
   "health": {
-    "failStreak": 1,
+    "failStreak": 0,
     "alertedAt": null
   }
 }
