@@ -111,13 +111,13 @@
       "start": "2026-12-23T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 2,
-      "available": true,
+      "seatsLeft": 1,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/18946170",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-07T05:54:02.212Z",
       "messageId": null,
-      "changedAt": "2026-12-07T05:54:02.212Z"
+      "changedAt": "2026-12-18T11:39:08.173Z"
     },
     "seance:18946171": {
       "title": "Kusursuz Dünyaya Yolculuk",
@@ -162,14 +162,14 @@
       "title": "Unutmak",
       "start": "2026-12-30T20:00:00+03:00",
       "hall": "SDKM - Oda Tiyatrosu",
-      "status": "upcoming",
+      "status": "sold_out",
       "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/unutmak-kocaeli-bb/18946180",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/unutmak-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": null,
       "messageId": null,
-      "changedAt": "2026-12-07T05:54:02.212Z"
+      "changedAt": "2026-12-18T11:39:08.173Z"
     },
     "seance:18946175": {
       "title": "Karar",
@@ -201,14 +201,14 @@
       "title": "Karar",
       "start": "2026-12-26T15:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
-      "available": false,
+      "status": "on_sale",
+      "seatsLeft": 8,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946177",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-17T16:53:55.483Z",
-      "messageId": null,
-      "changedAt": "2026-12-18T00:23:59.779Z"
+      "notifiedAt": "2026-12-18T11:39:08.173Z",
+      "messageId": 93,
+      "changedAt": "2026-12-18T11:39:08.173Z"
     },
     "seance:18946178": {
       "title": "Karar",
