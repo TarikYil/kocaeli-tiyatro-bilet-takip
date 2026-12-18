@@ -2,19 +2,6 @@
   "heartbeatAt": "2026-12-04T17:06:27.567Z",
   "version": 2,
   "sessions": {
-    "seance:18934985": {
-      "title": "On İkinci Gece",
-      "start": "2026-12-17T20:00:00+03:00",
-      "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
-      "available": false,
-      "url": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb/18934985",
-      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-15T13:21:42.979Z",
-      "messageId": null,
-      "changedAt": "2026-12-16T06:43:34.770Z"
-    },
     "seance:18934986": {
       "title": "On İkinci Gece",
       "start": "2026-12-18T20:00:00+03:00",
@@ -201,27 +188,27 @@
       "title": "Karar",
       "start": "2026-12-25T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 2,
-      "available": true,
+      "status": "sold_out",
+      "seatsLeft": null,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946176",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-17T16:53:55.483Z",
-      "messageId": 91,
-      "changedAt": "2026-12-17T16:53:55.483Z"
+      "messageId": null,
+      "changedAt": "2026-12-18T00:23:59.779Z"
     },
     "seance:18946177": {
       "title": "Karar",
       "start": "2026-12-26T15:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
+      "status": "sold_out",
       "seatsLeft": null,
-      "available": true,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946177",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-17T16:53:55.483Z",
-      "messageId": 92,
-      "changedAt": "2026-12-17T16:53:55.483Z"
+      "messageId": null,
+      "changedAt": "2026-12-18T00:23:59.779Z"
     },
     "seance:18946178": {
       "title": "Karar",
@@ -251,7 +238,7 @@
     }
   },
   "health": {
-    "failStreak": 1,
+    "failStreak": 0,
     "alertedAt": null
   }
 }
