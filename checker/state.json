@@ -71,14 +71,14 @@
       "title": "Çöp Atlas",
       "start": "2026-12-30T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 2,
-      "available": true,
+      "status": "sold_out",
+      "seatsLeft": null,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari/18946181",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
       "notifiedAt": "2026-12-15T13:21:42.979Z",
-      "messageId": 88,
-      "changedAt": "2026-12-15T13:21:42.979Z"
+      "messageId": null,
+      "changedAt": "2026-12-19T15:49:56.793Z"
     },
     "seance:18946182": {
       "title": "Çöp Atlas",
@@ -175,27 +175,27 @@
       "title": "Karar",
       "start": "2026-12-25T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
+      "status": "on_sale",
+      "seatsLeft": 1,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946176",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-17T16:53:55.483Z",
       "messageId": null,
-      "changedAt": "2026-12-18T00:23:59.779Z"
+      "changedAt": "2026-12-19T15:49:56.793Z"
     },
     "seance:18946177": {
       "title": "Karar",
       "start": "2026-12-26T15:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
+      "status": "on_sale",
+      "seatsLeft": 1,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946177",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-18T11:39:08.173Z",
       "messageId": null,
-      "changedAt": "2026-12-18T16:56:31.747Z"
+      "changedAt": "2026-12-19T15:49:56.793Z"
     },
     "seance:18946178": {
       "title": "Karar",
@@ -225,7 +225,7 @@
     }
   },
   "health": {
-    "failStreak": 1,
+    "failStreak": 0,
     "alertedAt": null
   }
 }
