@@ -225,7 +225,7 @@
     }
   },
   "health": {
-    "failStreak": 0,
+    "failStreak": 1,
     "alertedAt": null
   }
 }
