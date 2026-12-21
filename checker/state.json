@@ -383,14 +383,14 @@
       "title": "Hayal Perdesi - Karagöz Akıllanıyor",
       "start": "2027-01-20T14:00:00+03:00",
       "hall": "SDKM - Tatbikat Sahnesi",
-      "status": "on_sale",
-      "seatsLeft": 2,
-      "available": true,
+      "status": "sold_out",
+      "seatsLeft": null,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/hayal-perdesi-karagoz-akillaniyor-kocaeli-sehir-tiyatrolari/19060225",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/hayal-perdesi-karagoz-akillaniyor-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
       "notifiedAt": "2026-12-20T12:59:32.904Z",
-      "messageId": 102,
-      "changedAt": "2026-12-20T12:59:32.904Z"
+      "messageId": null,
+      "changedAt": "2026-12-21T21:45:09.909Z"
     },
     "seance:19060226": {
       "title": "Hayal Perdesi - Karagöz Akıllanıyor",
