@@ -58,14 +58,14 @@
       "title": "Kusursuz Dünyaya Yolculuk",
       "start": "2026-12-23T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
+      "status": "on_sale",
+      "seatsLeft": 1,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/18946171",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-15T13:21:42.979Z",
       "messageId": null,
-      "changedAt": "2026-12-16T06:43:34.770Z"
+      "changedAt": "2026-12-21T13:18:38.437Z"
     },
     "seance:18946179": {
       "title": "Kusursuz Dünyaya Yolculuk",
@@ -97,14 +97,14 @@
       "title": "Kusursuz Dünyaya Yolculuk",
       "start": "2027-01-06T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
+      "status": "sold_out",
       "seatsLeft": null,
-      "available": true,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/19059933",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-20T12:59:32.904Z",
-      "messageId": 96,
-      "changedAt": "2026-12-20T12:59:32.904Z"
+      "messageId": null,
+      "changedAt": "2026-12-21T13:18:38.437Z"
     },
     "seance:19059937": {
       "title": "Kusursuz Dünyaya Yolculuk",
@@ -331,14 +331,14 @@
       "title": "On İkinci Gece",
       "start": "2027-01-02T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "upcoming",
+      "status": "sold_out",
       "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb/18946183",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": null,
       "messageId": null,
-      "changedAt": "2026-12-16T17:38:05.615Z"
+      "changedAt": "2026-12-21T13:18:38.437Z"
     },
     "seance:18946184": {
       "title": "On İkinci Gece",
@@ -384,7 +384,7 @@
       "start": "2027-01-20T14:00:00+03:00",
       "hall": "SDKM - Tatbikat Sahnesi",
       "status": "on_sale",
-      "seatsLeft": 4,
+      "seatsLeft": 2,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/hayal-perdesi-karagoz-akillaniyor-kocaeli-sehir-tiyatrolari/19060225",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/hayal-perdesi-karagoz-akillaniyor-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
