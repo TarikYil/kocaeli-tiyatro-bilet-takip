@@ -384,7 +384,7 @@
       "start": "2027-01-20T14:00:00+03:00",
       "hall": "SDKM - Tatbikat Sahnesi",
       "status": "on_sale",
-      "seatsLeft": 2,
+      "seatsLeft": 4,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/hayal-perdesi-karagoz-akillaniyor-kocaeli-sehir-tiyatrolari/19060225",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/hayal-perdesi-karagoz-akillaniyor-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
@@ -537,7 +537,7 @@
     }
   },
   "health": {
-    "failStreak": 1,
+    "failStreak": 0,
     "alertedAt": null
   }
 }
