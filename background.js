@@ -2,7 +2,7 @@ const VENUE_URL = 'https://biletinial.com/tr-tr/mekan/kocaeli-buyuksehir-belediy
 const VENUE_NAME = 'Kocaeli Büyükşehir Belediyesi Şehir Tiyatroları';
 const DEFAULT_SETTINGS = {
   enabled: true,
-  intervalMinutes: 1,
+  intervalMinutes: 2,
   minTickets: 2,
   repeatReminderMinutes: 0,
   telegramEnabled: false,
@@ -11,6 +11,46 @@ const DEFAULT_SETTINGS = {
 };
 
 let checkInProgress = false;
+
+// Siteyi yormamak için: oyun sayfaları arasında rastgele bekleme (ms).
+const PAGE_DELAY_MIN_MS = 1500;
+const PAGE_DELAY_MAX_MS = 3500;
+// Site engel/hata sinyali verince (403, 429, 5xx, doğrulama sayfası) otomatik kontrolleri
+// artan sürelerle durdur: 5 → 10 → 20 → 40 → 60 dk. Başarılı turda sıfırlanır.
+const BACKOFF_STEPS_MINUTES = [5, 10, 20, 40, 60];
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function pageDelay() {
+  return sleep(PAGE_DELAY_MIN_MS + Math.random() * (PAGE_DELAY_MAX_MS - PAGE_DELAY_MIN_MS));
+}
+
+function blockedError(message, retryAfterSeconds = 0) {
+  const error = new Error(message);
+  error.blocked = true;
+  error.retryAfterSeconds = retryAfterSeconds;
+  return error;
+}
+
+async function enterBackoff(error) {
+  const { backoff = {} } = await chrome.storage.local.get('backoff');
+  const streak = (backoff.streak || 0) + 1;
+  const stepMinutes = BACKOFF_STEPS_MINUTES[Math.min(streak, BACKOFF_STEPS_MINUTES.length) - 1];
+  const waitMs = Math.max(stepMinutes * 60_000, (error?.retryAfterSeconds || 0) * 1000);
+  const until = new Date(Date.now() + waitMs).toISOString();
+  await chrome.storage.local.set({ backoff: { streak, until, reason: String(error?.message || error) } });
+  return until;
+}
+
+function formatClock(iso) {
+  return new Date(iso).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+}
+
+async function clearBackoff() {
+  await chrome.storage.local.remove('backoff');
+}
 
 chrome.runtime.onInstalled.addListener(async () => {
   const current = await chrome.storage.local.get(['settings']);
@@ -62,7 +102,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const settings = {
         ...oldSettings,
         ...incoming,
-        intervalMinutes: Math.max(1, Number(incoming.intervalMinutes ?? oldSettings.intervalMinutes ?? 1)),
+        intervalMinutes: Math.max(2, Number(incoming.intervalMinutes ?? oldSettings.intervalMinutes ?? 2)),
         repeatReminderMinutes: Math.max(0, Number(incoming.repeatReminderMinutes ?? oldSettings.repeatReminderMinutes ?? 0)),
         minTickets: 2,
         telegramEnabled: Boolean(incoming.telegramEnabled ?? oldSettings.telegramEnabled),
@@ -117,7 +157,7 @@ async function rebuildAlarm(settings) {
   if (!settings.enabled) return;
   chrome.alarms.create('ticket-check', {
     delayInMinutes: 0.1,
-    periodInMinutes: Math.max(1, Number(settings.intervalMinutes || 1))
+    periodInMinutes: Math.max(2, Number(settings.intervalMinutes || 2))
   });
 }
 
@@ -153,13 +193,19 @@ async function fetchPage(url) {
     }
   });
 
-  if (!response.ok) throw new Error(`Biletinial HTTP ${response.status}`);
+  if (!response.ok) {
+    if (response.status === 403 || response.status === 429 || response.status >= 500) {
+      const retryAfter = Number(response.headers.get('Retry-After')) || 0;
+      throw blockedError(`Biletinial HTTP ${response.status} (site hata veriyor veya erişimi kısıtlıyor)`, retryAfter);
+    }
+    throw new Error(`Biletinial HTTP ${response.status}`);
+  }
   const html = await response.text();
   if (!html || html.length < 500) throw new Error('Biletinial boş veya beklenmeyen bir yanıt döndürdü.');
 
   const lower = html.toLocaleLowerCase('tr-TR');
-  if (lower.includes('your request is being verified') || lower.includes('isteğiniz doğrulanıyor')) {
-    throw new Error('Biletinial güvenlik doğrulaması istedi. Biletinial sitesini Chrome’da bir kez açıp tekrar deneyin.');
+  if (lower.includes('your request is being verified') || lower.includes('isteğiniz doğrulanıyor') || lower.includes('cf-challenge')) {
+    throw blockedError('Biletinial güvenlik doğrulaması istedi. Biletinial sitesini Chrome’da bir kez açıp tekrar deneyin.');
   }
   return html;
 }
@@ -171,6 +217,13 @@ async function checkAvailability(trigger = 'manual') {
   try {
     const settings = await getSettings();
     if (!settings.enabled && trigger !== 'manual') return { ok: true, disabled: true };
+
+    // Engel/hata sonrası bekleme süresi dolmadıysa otomatik kontrol yapma (elle kontrol serbest).
+    const { backoff } = await chrome.storage.local.get('backoff');
+    if (trigger !== 'manual' && backoff?.until && Date.now() < new Date(backoff.until).getTime()) {
+      return { ok: false, backoff: true, until: backoff.until };
+    }
+
     const minTickets = Math.max(1, Number(settings.minTickets) || 2);
 
     const venueHtml = await fetchPage(VENUE_URL);
@@ -181,8 +234,15 @@ async function checkAvailability(trigger = 'manual') {
 
     const results = [];
     const failedEventUrls = new Set();
+    let blockError = null;
 
     for (const event of eventCandidates) {
+      if (blockError) {
+        // Site engel sinyali verdi: kalan oyunları bu turda isteme, önceki durumlarını koru.
+        failedEventUrls.add(event.url);
+        continue;
+      }
+      await pageDelay();
       try {
         const eventHtml = await fetchPage(event.url);
         const detail = await parseHtml('event', eventHtml, { baseUrl: event.url, venueName: VENUE_NAME, minTickets });
@@ -211,13 +271,18 @@ async function checkAvailability(trigger = 'manual') {
       } catch (eventError) {
         // Geçici hata: bu oyunu "satışta" saymıyoruz, önceki durumunu aynen koruyoruz.
         failedEventUrls.add(event.url);
+        if (eventError?.blocked) blockError = eventError;
         console.warn(`[Kocaeli Tiyatro] ${event.title} okunamadı:`, eventError);
       }
     }
 
     if (failedEventUrls.size === eventCandidates.length) {
-      throw new Error('Hiçbir oyun sayfası okunamadı. Biletinial sitesini Chrome’da bir kez açıp tekrar deneyin.');
+      throw blockError || new Error('Hiçbir oyun sayfası okunamadı. Biletinial sitesini Chrome’da bir kez açıp tekrar deneyin.');
     }
+
+    let backoffUntil = null;
+    if (blockError) backoffUntil = await enterBackoff(blockError);
+    else await clearBackoff();
 
     const now = new Date();
     const nowIso = now.toISOString();
@@ -303,12 +368,18 @@ async function checkAvailability(trigger = 'manual') {
       availabilityState: nextState,
       lastCheck: nowIso,
       lastResult,
-      lastError: failedEventUrls.size ? `${failedEventUrls.size} oyun sayfası bu turda okunamadı (önceki durum korundu).` : null
+      lastError: backoffUntil
+        ? `Site hata verdi, kalan oyunlar atlandı; otomatik kontrol ${formatClock(backoffUntil)}'e kadar duraklatıldı.`
+        : failedEventUrls.size ? `${failedEventUrls.size} oyun sayfası bu turda okunamadı (önceki durum korundu).` : null
     });
 
     return { ok: true, ...lastResult };
   } catch (error) {
-    const message = String(error?.message || error);
+    let message = String(error?.message || error);
+    if (error?.blocked) {
+      const until = await enterBackoff(error);
+      message += ` Otomatik kontrol ${formatClock(until)}'e kadar duraklatıldı.`;
+    }
     const now = new Date().toISOString();
     await chrome.storage.local.set({ lastCheck: now, lastError: message });
     return { ok: false, error: message };

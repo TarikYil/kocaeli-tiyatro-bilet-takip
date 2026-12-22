@@ -90,7 +90,7 @@ function renderState(state, directResult = null) {
   const settings = state?.settings || {};
   enabled.checked = Boolean(settings.enabled);
   enabledText.textContent = enabled.checked ? 'Açık' : 'Kapalı';
-  interval.value = String(settings.intervalMinutes || 1);
+  interval.value = String(Math.max(2, Number(settings.intervalMinutes) || 2));
   repeatReminder.value = String(settings.repeatReminderMinutes || 0);
 
   telegramEnabled.checked = Boolean(settings.telegramEnabled);
