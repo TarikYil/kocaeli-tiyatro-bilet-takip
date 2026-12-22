@@ -7,8 +7,14 @@ const DEFAULT_SETTINGS = {
   repeatReminderMinutes: 0,
   telegramEnabled: false,
   telegramBotToken: '',
-  telegramChatId: ''
+  telegramChatId: '',
+  autoCart: false,
+  autoCartFilter: ''
 };
+
+// Otomatik sepet: aynı anda tek sepet; başarılı sepetten sonra bu süre yeni sepet açılmaz (site sepeti ~5 dk tutuyor).
+const AUTO_CART_COOLDOWN_MS = 6 * 60_000;
+const AUTO_CART_TAB_TIMEOUT_MS = 30_000;
 
 let checkInProgress = false;
 
@@ -75,8 +81,20 @@ chrome.notifications.onButtonClicked.addListener(openNotificationLink);
 
 async function openNotificationLink(notificationId) {
   const { notificationLinks = {} } = await chrome.storage.local.get('notificationLinks');
-  const url = notificationLinks[notificationId] || VENUE_URL;
-  chrome.tabs.create({ url });
+  const link = notificationLinks[notificationId] || VENUE_URL;
+  const tabMatch = /^tab:(\d+)\|(.*)$/.exec(link);
+  if (tabMatch) {
+    // Sepetin olduğu sekmeyi öne getir; kapatılmışsa oyun sayfasını aç.
+    try {
+      const tab = await chrome.tabs.update(Number(tabMatch[1]), { active: true });
+      await chrome.windows.update(tab.windowId, { focused: true });
+      return;
+    } catch {
+      chrome.tabs.create({ url: tabMatch[2] || VENUE_URL });
+      return;
+    }
+  }
+  chrome.tabs.create({ url: link });
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -107,7 +125,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         minTickets: 2,
         telegramEnabled: Boolean(incoming.telegramEnabled ?? oldSettings.telegramEnabled),
         telegramBotToken: String(incoming.telegramBotToken ?? oldSettings.telegramBotToken ?? '').trim(),
-        telegramChatId: String(incoming.telegramChatId ?? oldSettings.telegramChatId ?? '').trim()
+        telegramChatId: String(incoming.telegramChatId ?? oldSettings.telegramChatId ?? '').trim(),
+        autoCart: Boolean(incoming.autoCart ?? oldSettings.autoCart),
+        autoCartFilter: String(incoming.autoCartFilter ?? oldSettings.autoCartFilter ?? '').trim().slice(0, 300)
       };
       await chrome.storage.local.set({ settings });
       await rebuildAlarm(settings);
@@ -337,16 +357,28 @@ async function checkAvailability(trigger = 'manual') {
       notifications.length = 0;
     }
 
+    let cartTriedThisRound = false;
     for (const entry of notifications) {
       const stateEntry = nextState[entry.item.key];
+
+      // Yeni açılan seans için (hatırlatma değil) yan yana 2 koltuğu sepete eklemeyi dene: turda en fazla bir kez.
+      let cart = null;
+      if (!entry.telegramOnly && !entry.repeat && !cartTriedThisRound && await shouldAutoCart(entry.item, settings)) {
+        cartTriedThisRound = true;
+        cart = await autoCartSession(entry.item);
+        await chrome.storage.local.set({ lastAutoCart: { at: new Date().toISOString(), key: entry.item.key, title: entry.item.title, ...cart } });
+      }
+
       if (!entry.telegramOnly) {
-        await notifyAvailability(entry.item, entry.repeat);
+        if (cart?.ok) await notifyCart(entry.item, cart);
+        else await notifyAvailability(entry.item, entry.repeat, cart);
         stateEntry.notifiedAt = nowIso;
       }
       if (settings.telegramEnabled) {
         try {
           validateTelegramSettings(settings);
-          await sendTelegramAvailability(entry.item, settings, entry.repeat);
+          if (cart?.ok) await sendTelegramCart(entry.item, cart, settings);
+          else await sendTelegramAvailability(entry.item, settings, entry.repeat, cart);
           stateEntry.telegramPending = false;
           await chrome.storage.local.set({ lastTelegramError: null, lastTelegramSuccess: new Date().toISOString() });
         } catch (telegramError) {
@@ -399,20 +431,24 @@ function seatLabel(item) {
   return 'Satışta (kalan bilet sayısı sitede yazmıyor)';
 }
 
-async function notifyAvailability(item, repeat = false) {
-  const notificationId = `ticket-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-  const dateTime = [item.sessionDate, item.sessionTime].filter(Boolean).join(' · ') || 'Tarih/saat bilgisi alınamadı';
-  const hall = item.hall || VENUE_NAME;
-  const message = `${dateTime}\n${hall}\n${seatLabel(item)}`;
-  const targetUrl = item.purchaseUrl || item.url || VENUE_URL;
-
+async function rememberNotificationLink(notificationId, link) {
   const { notificationLinks = {} } = await chrome.storage.local.get('notificationLinks');
-  notificationLinks[notificationId] = targetUrl;
+  notificationLinks[notificationId] = link;
   const ids = Object.keys(notificationLinks);
   if (ids.length > 40) {
     for (const oldId of ids.slice(0, ids.length - 40)) delete notificationLinks[oldId];
   }
   await chrome.storage.local.set({ notificationLinks });
+}
+
+async function notifyAvailability(item, repeat = false, cart = null) {
+  const notificationId = `ticket-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const dateTime = [item.sessionDate, item.sessionTime].filter(Boolean).join(' · ') || 'Tarih/saat bilgisi alınamadı';
+  const hall = item.hall || VENUE_NAME;
+  const message = `${dateTime}\n${hall}\n${seatLabel(item)}` + (cart ? `\nSepet: ${cartFailureText(cart)}` : '');
+  const targetUrl = item.purchaseUrl || item.url || VENUE_URL;
+
+  await rememberNotificationLink(notificationId, targetUrl);
 
   await chrome.notifications.create(notificationId, {
     type: 'basic',
@@ -434,20 +470,136 @@ function validateTelegramSettings(settings) {
   }
 }
 
-async function sendTelegramAvailability(item, settings, repeat = false) {
+async function sendTelegramAvailability(item, settings, repeat = false, cart = null) {
   const dateTime = [item.sessionDate, item.sessionTime].filter(Boolean).join(' · ') || 'Tarih/saat bilgisi alınamadı';
   const text = [
     repeat ? '🔔 Bilet hâlâ açık' : '🎭 Bilet bulundu',
     `Oyun: ${item.title}`,
     `Tarih/Saat: ${dateTime}`,
     `Salon: ${item.hall || VENUE_NAME}`,
-    `Durum: ${seatLabel(item)}`
+    `Durum: ${seatLabel(item)}`,
+    ...(cart ? [`Sepet: ${cartFailureText(cart)}`] : [])
   ].join('\n');
 
   await sendTelegramText(settings, {
     text,
     url: item.purchaseUrl || item.url || VENUE_URL
   });
+}
+
+// ---------------------------------------------------------------------------
+// Otomatik sepet: koltuk seçim sayfasını açar, yan yana 2 koltuğu sitenin kendi
+// düğmeleriyle sepete ekler (seat-picker.js). Ödeme yapmaz.
+// ---------------------------------------------------------------------------
+
+function normalizeTr(value) {
+  return String(value || '').toLocaleLowerCase('tr-TR').normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+
+async function shouldAutoCart(item, settings) {
+  if (!settings.autoCart) return false;
+  const words = String(settings.autoCartFilter || '').split(',').map(normalizeTr).filter(Boolean);
+  if (words.length && !words.some(w => normalizeTr(item.title).includes(w))) return false;
+  const { lastAutoCart } = await chrome.storage.local.get('lastAutoCart');
+  if (lastAutoCart?.ok && Date.now() - new Date(lastAutoCart.at).getTime() < AUTO_CART_COOLDOWN_MS) return false;
+  return true;
+}
+
+// Sekme yüklenip adresi koşulu sağlayana kadar bekler.
+async function waitForTab(tabId, urlTest, timeoutMs = AUTO_CART_TAB_TIMEOUT_MS) {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    const tab = await chrome.tabs.get(tabId); // sekme kapatıldıysa hata fırlatır
+    if (tab.status === 'complete' && urlTest(tab.url || '')) return tab;
+    await sleep(300);
+  }
+  throw new Error('Sayfa zamanında açılmadı.');
+}
+
+// Sitenin koltukSecimineGit() fonksiyonunun yaptığını yapar: seanceId ile koltuk_secimi'ne POST.
+function submitSeatSelectionForm(seanceId) {
+  const region = location.pathname.split('/')[1] || 'tr-tr';
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = `/${region}/tiyatro/koltuk_secimi`;
+  const input = document.createElement('input');
+  input.type = 'hidden';
+  input.name = 'seanceId';
+  input.value = String(seanceId);
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+}
+
+async function autoCartSession(item) {
+  const seanceId = String(item.key || '').replace(/^seance:/, '');
+  if (!/^\d+$/.test(seanceId)) return { ok: false, reason: 'no_seance' };
+  let tabId = null;
+  try {
+    // Koltuk haritası arka plan sekmesinde çizilmeyebileceği için sekme önde açılır.
+    const tab = await chrome.tabs.create({ url: item.eventUrl || VENUE_URL, active: true });
+    tabId = tab.id;
+    await waitForTab(tabId, url => /biletinial\.com/i.test(url) && !/koltuk_secimi/i.test(url));
+    await chrome.scripting.executeScript({ target: { tabId }, func: submitSeatSelectionForm, args: [seanceId] });
+    await waitForTab(tabId, url => /koltuk_secimi/i.test(url));
+    await chrome.scripting.executeScript({ target: { tabId }, files: ['seat-picker.js'] });
+    const [injection] = await chrome.scripting.executeScript({
+      target: { tabId },
+      func: () => globalThis.kttPickSeats({ maxAttempts: 3 })
+    });
+    const result = injection?.result || { ok: false, reason: 'no_result' };
+    if (result.ok) {
+      const shown = await chrome.tabs.update(tabId, { active: true });
+      await chrome.windows.update(shown.windowId, { focused: true, drawAttention: true });
+      return { ...result, tabId };
+    }
+    await chrome.tabs.remove(tabId).catch(() => {});
+    return result;
+  } catch (error) {
+    if (tabId !== null) await chrome.tabs.remove(tabId).catch(() => {});
+    return { ok: false, reason: 'error', message: String(error?.message || error) };
+  }
+}
+
+function cartFailureText(cart) {
+  switch (cart?.reason) {
+    case 'no_adjacent': return 'yan yana 2 boş koltuk yok, sepete eklenmedi';
+    case 'add_failed': return 'koltuklar başkası tarafından alındı, sepete eklenemedi';
+    case 'unsupported_layout': return 'bu salon bloklu, otomatik seçim desteklenmiyor';
+    case 'disabled': return `site satışa izin vermedi (${cart.message || ''})`;
+    case 'limit': return 'site en fazla 1 koltuk seçtiriyor';
+    case 'no_seat_map': return 'koltuk haritası yüklenmedi';
+    case 'error': return `hata: ${cart.message || 'bilinmiyor'}`;
+    default: return 'sepete eklenemedi';
+  }
+}
+
+async function notifyCart(item, cart) {
+  const notificationId = `cart-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const dateTime = [item.sessionDate, item.sessionTime].filter(Boolean).join(' · ') || '';
+  await rememberNotificationLink(notificationId, `tab:${cart.tabId}|${item.eventUrl || VENUE_URL}`);
+  await chrome.notifications.create(notificationId, {
+    type: 'basic',
+    iconUrl: 'icons/icon128.png',
+    title: `🛒 Sepette: ${item.title}`,
+    message: `${cart.seats.join(' + ')} yan yana sepete eklendi.\n${dateTime}\nSüre dolmadan bilet türünü seçip ödemeyi tamamla.`,
+    contextMessage: 'Kocaeli Şehir Tiyatroları',
+    priority: 2,
+    requireInteraction: true,
+    buttons: [{ title: 'Sepet sekmesine git' }]
+  });
+}
+
+async function sendTelegramCart(item, cart, settings) {
+  const dateTime = [item.sessionDate, item.sessionTime].filter(Boolean).join(' · ') || 'Tarih/saat bilgisi alınamadı';
+  const text = [
+    '🛒 2 koltuk sepete eklendi',
+    `Oyun: ${item.title}`,
+    `Tarih/Saat: ${dateTime}`,
+    `Koltuklar: ${cart.seats.join(' + ')}${cart.loveSeat ? ' (ikili koltuk)' : ''}`,
+    '⏱ Sepet birkaç dakika tutulur. Ödemeyi sepetin açık olduğu bilgisayardaki Chrome sekmesinde tamamla (telefondan devam edilemez).'
+  ].join('\n');
+  await sendTelegramText(settings, { text, url: item.eventUrl || VENUE_URL });
 }
 
 // Zaman aşımı + 429 (retry_after) ve 5xx/ağ hatalarında yeniden deneme.

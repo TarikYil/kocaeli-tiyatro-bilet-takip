@@ -102,6 +102,21 @@ Böylece bilet hâlâ açıksa yaklaşık 5 dakika sonra tekrar Telegram mesajı
 
 Aynı bölümde `MIN_TICKETS` değişkeni de kullanılabilir. Varsayılan değer `2`dir.
 
+## Yan yana 2 koltuğu otomatik sepete ekleme (Chrome eklentisi)
+
+Eklenti penceresinde **Yan yana 2 koltuğu sepete ekle** açılırsa, tükenmiş bir seans satışa açıldığında eklenti:
+
+1. Seansın koltuk seçim sayfasını (`koltuk_secimi`) Chrome'da önde açar,
+2. Sayfadaki koltuk verisinden aynı sırada, arada koridor olmayan 2 boş koltuk bulur (sıranın ortasına yakın olanlar önce; ikili koltuk yalnızca eşiyle),
+3. Sitenin kendi koltuk düğmelerine tıklayarak bunları sepete ekler; biri başkasına giderse o çifti bırakıp sonrakini dener (en fazla 3 çift),
+4. Masaüstü + Telegram bildirimi gönderir ve sepet sekmesini öne getirir.
+
+Ödeme **yapılmaz**: bilet türünü (Tam / İndirimli) seçip ödemeyi sen tamamlarsın. Sepet sitede yalnızca birkaç dakika tutulur ve Chrome oturumuna bağlıdır, yani ödeme aynı bilgisayardan yapılmalıdır. Yan yana koltuk yoksa sekme kapanır ve bildirimde nedeni yazar.
+
+- **Sadece bu oyunlar:** virgülle ayrılmış oyun adları (örn. `on ikinci gece, karar`). Boş bırakılırsa tüm oyunlar.
+- Aynı anda tek sepet: başarılı bir sepetten sonra 6 dakika yeni sepet açılmaz.
+- Yalnızca sıralı salonlarda çalışır; bloklu salonlarda bildirim gider ama otomatik seçim yapılmaz.
+
 ## Klasör yapısı
 
 ```text
@@ -120,7 +135,8 @@ kocaeli_tiyatro_bilet_takip/
 ├── offscreen.js
 ├── popup.css
 ├── popup.html
-└── popup.js
+├── popup.js
+└── seat-picker.js
 ```
 
 ## Önemli sınırlama

@@ -15,6 +15,9 @@ const telegramChatId = document.getElementById('telegramChatId');
 const saveTelegram = document.getElementById('saveTelegram');
 const testTelegram = document.getElementById('testTelegram');
 const telegramStatus = document.getElementById('telegramStatus');
+const autoCart = document.getElementById('autoCart');
+const autoCartText = document.getElementById('autoCartText');
+const autoCartFilter = document.getElementById('autoCartFilter');
 
 init();
 
@@ -26,6 +29,8 @@ async function init() {
 enabled.addEventListener('change', saveGeneralSettings);
 interval.addEventListener('change', saveGeneralSettings);
 repeatReminder.addEventListener('change', saveGeneralSettings);
+autoCart.addEventListener('change', saveGeneralSettings);
+autoCartFilter.addEventListener('change', saveGeneralSettings);
 telegramEnabled.addEventListener('change', () => {
   telegramEnabledText.textContent = telegramEnabled.checked ? 'Açık' : 'Kapalı';
 });
@@ -76,7 +81,9 @@ async function saveSettings({ includeTelegram }) {
   const settings = {
     enabled: enabled.checked,
     intervalMinutes: Number(interval.value),
-    repeatReminderMinutes: Number(repeatReminder.value)
+    repeatReminderMinutes: Number(repeatReminder.value),
+    autoCart: autoCart.checked,
+    autoCartFilter: autoCartFilter.value.trim()
   };
   if (includeTelegram) {
     settings.telegramEnabled = telegramEnabled.checked;
@@ -92,6 +99,9 @@ function renderState(state, directResult = null) {
   enabledText.textContent = enabled.checked ? 'Açık' : 'Kapalı';
   interval.value = String(Math.max(2, Number(settings.intervalMinutes) || 2));
   repeatReminder.value = String(settings.repeatReminderMinutes || 0);
+  autoCart.checked = Boolean(settings.autoCart);
+  autoCartText.textContent = autoCart.checked ? 'Açık · ödeme sende' : 'Kapalı';
+  if (document.activeElement !== autoCartFilter) autoCartFilter.value = settings.autoCartFilter || '';
 
   telegramEnabled.checked = Boolean(settings.telegramEnabled);
   telegramEnabledText.textContent = telegramEnabled.checked ? 'Açık' : 'Kapalı';
