@@ -32,14 +32,14 @@
       "title": "Çöp Atlas",
       "start": "2026-12-30T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 2,
-      "available": true,
+      "status": "sold_out",
+      "seatsLeft": null,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari/18946182",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
       "notifiedAt": "2026-12-20T01:22:37.408Z",
-      "messageId": 94,
-      "changedAt": "2026-12-20T01:22:37.408Z"
+      "messageId": null,
+      "changedAt": "2026-12-22T09:54:26.817Z"
     },
     "seance:18946170": {
       "title": "Kusursuz Dünyaya Yolculuk",
@@ -58,14 +58,14 @@
       "title": "Kusursuz Dünyaya Yolculuk",
       "start": "2026-12-23T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 1,
+      "status": "sold_out",
+      "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/18946171",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-15T13:21:42.979Z",
       "messageId": null,
-      "changedAt": "2026-12-21T13:18:38.437Z"
+      "changedAt": "2026-12-22T09:54:26.817Z"
     },
     "seance:18946179": {
       "title": "Kusursuz Dünyaya Yolculuk",
@@ -175,14 +175,14 @@
       "title": "Karar",
       "start": "2026-12-24T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 1,
+      "status": "sold_out",
+      "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946175",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-12T07:50:55.100Z",
       "messageId": null,
-      "changedAt": "2026-12-22T02:54:18.840Z"
+      "changedAt": "2026-12-22T09:54:26.817Z"
     },
     "seance:18946176": {
       "title": "Karar",
@@ -331,27 +331,27 @@
       "title": "On İkinci Gece",
       "start": "2027-01-02T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
+      "status": "on_sale",
+      "seatsLeft": 1,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb/18946183",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": null,
       "messageId": null,
-      "changedAt": "2026-12-21T13:18:38.437Z"
+      "changedAt": "2026-12-22T09:54:26.817Z"
     },
     "seance:18946184": {
       "title": "On İkinci Gece",
       "start": "2027-01-03T15:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "upcoming",
-      "seatsLeft": null,
-      "available": false,
+      "status": "on_sale",
+      "seatsLeft": 2,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb/18946184",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/on-ikinci-gece-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": null,
-      "messageId": null,
-      "changedAt": "2026-12-16T17:38:05.615Z"
+      "notifiedAt": "2026-12-22T09:54:26.817Z",
+      "messageId": 103,
+      "changedAt": "2026-12-22T09:54:26.817Z"
     },
     "seance:19059940": {
       "title": "On İkinci Gece",
