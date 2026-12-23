@@ -2,19 +2,6 @@
   "heartbeatAt": "2026-12-04T17:06:27.567Z",
   "version": 2,
   "sessions": {
-    "seance:18946170": {
-      "title": "Kusursuz Dünyaya Yolculuk",
-      "start": "2026-12-23T11:00:00+03:00",
-      "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
-      "available": false,
-      "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/18946170",
-      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-07T05:54:02.212Z",
-      "messageId": null,
-      "changedAt": "2026-12-18T16:56:31.747Z"
-    },
     "seance:18946171": {
       "title": "Kusursuz Dünyaya Yolculuk",
       "start": "2026-12-23T14:00:00+03:00",
@@ -58,14 +45,14 @@
       "title": "Kusursuz Dünyaya Yolculuk",
       "start": "2027-01-06T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
+      "status": "on_sale",
       "seatsLeft": null,
-      "available": false,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/19059933",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-20T12:59:32.904Z",
-      "messageId": null,
-      "changedAt": "2026-12-21T13:18:38.437Z"
+      "notifiedAt": "2026-12-23T09:10:20.068Z",
+      "messageId": 104,
+      "changedAt": "2026-12-23T09:10:20.068Z"
     },
     "seance:19059937": {
       "title": "Kusursuz Dünyaya Yolculuk",
