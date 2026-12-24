@@ -1,20 +1,7 @@
 {
-  "heartbeatAt": "2026-12-04T17:06:27.567Z",
+  "heartbeatAt": "2026-12-24T21:05:16.118Z",
   "version": 2,
   "sessions": {
-    "seance:18946175": {
-      "title": "Karar",
-      "start": "2026-12-24T20:00:00+03:00",
-      "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
-      "available": false,
-      "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946175",
-      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-12T07:50:55.100Z",
-      "messageId": null,
-      "changedAt": "2026-12-22T09:54:26.817Z"
-    },
     "seance:18946176": {
       "title": "Karar",
       "start": "2026-12-25T20:00:00+03:00",
@@ -150,13 +137,13 @@
       "start": "2027-01-10T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 5,
-      "available": true,
+      "seatsLeft": 1,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/19059937",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-20T12:59:32.904Z",
-      "messageId": 97,
-      "changedAt": "2026-12-20T12:59:32.904Z"
+      "messageId": null,
+      "changedAt": "2026-12-24T21:05:16.118Z"
     },
     "seance:19059951": {
       "title": "Kusursuz Dünyaya Yolculuk",
@@ -189,7 +176,7 @@
       "start": "2027-01-13T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 9,
+      "seatsLeft": null,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/evvel-zaman-icinde-kocaeli-sehir-tiyatrolari/19059938",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/evvel-zaman-icinde-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
