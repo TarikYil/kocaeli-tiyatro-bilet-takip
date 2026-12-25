@@ -19,14 +19,14 @@
       "title": "Karar",
       "start": "2026-12-26T15:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
-      "available": false,
+      "status": "on_sale",
+      "seatsLeft": 2,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946177",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-18T11:39:08.173Z",
-      "messageId": null,
-      "changedAt": "2026-12-19T19:25:50.270Z"
+      "notifiedAt": "2026-12-25T15:16:02.176Z",
+      "messageId": 105,
+      "changedAt": "2026-12-25T15:16:02.176Z"
     },
     "seance:18946178": {
       "title": "Karar",
@@ -111,7 +111,7 @@
       "start": "2027-01-06T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 10,
+      "seatsLeft": 8,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/19059932",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
@@ -253,14 +253,14 @@
       "title": "Unutmak",
       "start": "2027-01-06T20:00:00+03:00",
       "hall": "SDKM - Oda Tiyatrosu",
-      "status": "upcoming",
+      "status": "sold_out",
       "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/unutmak-kocaeli-bb/19059952",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/unutmak-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": null,
       "messageId": null,
-      "changedAt": "2026-12-20T12:59:32.904Z"
+      "changedAt": "2026-12-25T15:16:02.176Z"
     },
     "seance:18946183": {
       "title": "On İkinci Gece",
