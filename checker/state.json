@@ -136,14 +136,14 @@
       "title": "Kusursuz Dünyaya Yolculuk",
       "start": "2027-01-10T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 1,
+      "status": "sold_out",
+      "seatsLeft": null,
       "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/19059937",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-20T12:59:32.904Z",
       "messageId": null,
-      "changedAt": "2026-12-24T21:05:16.118Z"
+      "changedAt": "2026-12-25T01:16:53.410Z"
     },
     "seance:19059951": {
       "title": "Kusursuz Dünyaya Yolculuk",
