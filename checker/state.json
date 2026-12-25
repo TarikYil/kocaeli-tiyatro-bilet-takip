@@ -2,31 +2,18 @@
   "heartbeatAt": "2026-12-24T21:05:16.118Z",
   "version": 2,
   "sessions": {
-    "seance:18946176": {
-      "title": "Karar",
-      "start": "2026-12-25T20:00:00+03:00",
-      "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
-      "seatsLeft": null,
-      "available": false,
-      "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946176",
-      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-17T16:53:55.483Z",
-      "messageId": null,
-      "changedAt": "2026-12-23T21:36:58.095Z"
-    },
     "seance:18946177": {
       "title": "Karar",
       "start": "2026-12-26T15:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": 2,
-      "available": true,
+      "status": "sold_out",
+      "seatsLeft": null,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/18946177",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-25T15:16:02.176Z",
-      "messageId": 105,
-      "changedAt": "2026-12-25T15:16:02.176Z"
+      "messageId": null,
+      "changedAt": "2026-12-25T20:40:51.395Z"
     },
     "seance:18946178": {
       "title": "Karar",
