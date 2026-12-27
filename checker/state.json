@@ -240,14 +240,14 @@
       "title": "Karar",
       "start": "2027-01-08T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "upcoming",
+      "status": "on_sale",
       "seatsLeft": null,
-      "available": false,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/19059935",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": null,
-      "messageId": null,
-      "changedAt": "2026-12-20T12:59:32.904Z"
+      "notifiedAt": "2026-12-27T07:51:00.310Z",
+      "messageId": 109,
+      "changedAt": "2026-12-27T07:51:00.310Z"
     },
     "seance:19061592": {
       "title": "Karar",
