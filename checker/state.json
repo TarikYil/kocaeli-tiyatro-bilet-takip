@@ -163,7 +163,7 @@
       "start": "2027-01-06T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 8,
+      "seatsLeft": 5,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/19059932",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
@@ -215,13 +215,13 @@
       "start": "2027-01-07T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 2,
-      "available": true,
+      "seatsLeft": 1,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/19059934",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-26T13:47:39.113Z",
-      "messageId": 106,
-      "changedAt": "2026-12-26T13:47:39.113Z"
+      "messageId": null,
+      "changedAt": "2026-12-27T19:37:11.965Z"
     },
     "seance:19059935": {
       "title": "Karar",
