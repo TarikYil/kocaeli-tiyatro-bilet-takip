@@ -71,14 +71,14 @@
       "title": "Çöp Atlas",
       "start": "2026-12-30T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "sold_out",
+      "status": "on_sale",
       "seatsLeft": null,
-      "available": false,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari/18946182",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-20T01:22:37.408Z",
-      "messageId": null,
-      "changedAt": "2026-12-22T09:54:26.817Z"
+      "notifiedAt": "2026-12-28T11:10:07.421Z",
+      "messageId": 110,
+      "changedAt": "2026-12-28T11:10:07.421Z"
     },
     "seance:18946180": {
       "title": "Unutmak",
@@ -240,27 +240,27 @@
       "title": "Karar",
       "start": "2027-01-09T15:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "upcoming",
+      "status": "on_sale",
       "seatsLeft": null,
-      "available": false,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/19061592",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": null,
-      "messageId": null,
-      "changedAt": "2026-12-20T12:59:32.904Z"
+      "notifiedAt": "2026-12-28T11:10:07.421Z",
+      "messageId": 111,
+      "changedAt": "2026-12-28T11:10:07.421Z"
     },
     "seance:19061593": {
       "title": "Karar",
       "start": "2027-01-09T20:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "upcoming",
+      "status": "on_sale",
       "seatsLeft": null,
-      "available": false,
+      "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb/19061593",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/karar-kocaeli-bb?cinemaBranchId=24629",
-      "notifiedAt": null,
-      "messageId": null,
-      "changedAt": "2026-12-20T12:59:32.904Z"
+      "notifiedAt": "2026-12-28T11:10:07.421Z",
+      "messageId": 112,
+      "changedAt": "2026-12-28T11:10:07.421Z"
     },
     "seance:19060225": {
       "title": "Hayal Perdesi - Karagöz Akıllanıyor",
