@@ -2,19 +2,6 @@
   "heartbeatAt": "2026-12-24T21:05:16.118Z",
   "version": 2,
   "sessions": {
-    "seance:18946182": {
-      "title": "Çöp Atlas",
-      "start": "2026-12-30T14:00:00+03:00",
-      "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
-      "status": "on_sale",
-      "seatsLeft": null,
-      "available": true,
-      "url": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari/18946182",
-      "eventUrl": "https://biletinial.com/tr-tr/tiyatro/cop-atlas-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
-      "notifiedAt": "2026-12-28T11:10:07.421Z",
-      "messageId": 110,
-      "changedAt": "2026-12-28T11:10:07.421Z"
-    },
     "seance:18946180": {
       "title": "Unutmak",
       "start": "2026-12-30T20:00:00+03:00",
@@ -202,7 +189,7 @@
       "start": "2027-01-13T11:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 7,
+      "seatsLeft": null,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/evvel-zaman-icinde-kocaeli-sehir-tiyatrolari/19059938",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/evvel-zaman-icinde-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
@@ -215,7 +202,7 @@
       "start": "2027-01-13T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 10,
+      "seatsLeft": 8,
       "available": true,
       "url": "https://biletinial.com/tr-tr/tiyatro/evvel-zaman-icinde-kocaeli-sehir-tiyatrolari/19059939",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/evvel-zaman-icinde-kocaeli-sehir-tiyatrolari?cinemaBranchId=24629",
