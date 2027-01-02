@@ -98,13 +98,13 @@
       "start": "2027-01-31T14:00:00+03:00",
       "hall": "Süleyman Demirel Kültür Merkezi - Büyük Salon",
       "status": "on_sale",
-      "seatsLeft": 4,
-      "available": true,
+      "seatsLeft": 1,
+      "available": false,
       "url": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb/19059951",
       "eventUrl": "https://biletinial.com/tr-tr/tiyatro/kusursuz-dunyaya-yolculuk-kocaeli-bb?cinemaBranchId=24629",
       "notifiedAt": "2026-12-20T12:59:32.904Z",
-      "messageId": 98,
-      "changedAt": "2026-12-20T12:59:32.904Z"
+      "messageId": null,
+      "changedAt": "2027-01-02T14:48:46.245Z"
     },
     "seance:19059952": {
       "title": "Unutmak",
